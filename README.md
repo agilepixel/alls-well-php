@@ -231,7 +231,7 @@ A report carries:
 - the versions of PHP, the framework and the database server;
 - the name and version of every Composer package installed for production;
 - each check's result: pass, warn, fail or info, its severity, a label, a short value, such as a count or the mail transport's name, and the detail your own checks add. A check that throws is sent as failed, naming only the exception's class;
-- administrators' IDs, logins and registration dates, only when you opt in. A login that is an email address is masked (`jane@example.com` is sent as `j***@example.com`); any other login is sent as it is.
+- administrators' IDs, logins and registration dates, only when you opt in, never an email address. A login that is an email address is masked (`jane@example.com` is sent as `j***@example.com`); any other login is sent as it is. An ID that is an email address is sent as a hash of it, which stays the same from one report to the next; any other ID is sent as it is.
 
 It never sends other `.env` values, passwords or keys, request data, file paths, or anything about your users beyond the administrators you opt in to report. When something fails, the package logs the exception's class, never its message, since that can carry paths or values.
 
@@ -325,7 +325,7 @@ AllsWell::administrators(function () {
 });
 ```
 
-Or name an invokable class as `administrators` in `config/alls_well.php`. Other PHP apps return an `administrators` function from `alls-well.php`. Logins that are email addresses are masked before they leave the app; other logins, such as usernames, are sent as they are.
+Or name an invokable class as `administrators` in `config/alls_well.php`. Other PHP apps return an `administrators` function from `alls-well.php`. Logins that are email addresses are masked before they leave the app; other logins, such as usernames, are sent as they are. If your IDs are email addresses, each is sent as a hash instead, so a report never carries an email address.
 
 ## Commands
 

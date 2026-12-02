@@ -2,6 +2,12 @@
 
 The notable changes in each release, newest first. Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 1.1.1
+
+- An administrator's ID that is an email address is now sent as a hash of it: `sha256:` and the first 40 characters of its SHA-256. It stays the same from one report to the next, so All's Well still knows each administrator, and a report never carries an email address. Logins that are email addresses were already masked. IDs that aren't email addresses, such as numbers, are sent as before.
+- If your administrators' IDs are email addresses, the first report after updating shows them to All's Well as new IDs, so it alerts you once that they are new administrators.
+- Such an ID longer than 64 characters, which was left out before, is now reported.
+
 ## 1.1.0
 
 - A CMS plugin, or any host with screens of its own, can now be built on the package. The README's "Building on the package" lists what it can use:

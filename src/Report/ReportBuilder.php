@@ -380,7 +380,7 @@ final class ReportBuilder
             return null;
         }
 
-        $id = (string) $item['id'];
+        $id = Mask::id((string) $item['id']);
         $login = Mask::login($item['login']);
         if ($id === '' || strlen($id) > 64 || $login === '') {
             return null;
